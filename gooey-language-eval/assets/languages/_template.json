@@ -1,0 +1,69 @@
+{
+  "_comment": "Copy to languages/<slug>.json (slug = lowercase language name, e.g. hausa) and fill in every <...>. See the skill's references/pipeline.md and llm-wer.md.",
+  "lang": "<Language name as it appears in the static repo, e.g. Hausa>",
+  "slug": "<lowercase slug, e.g. hausa; also the runs/ folder and the static page's /language/<slug>>",
+  "static_code": "<data folder code in gooey-static-pages language/data/, e.g. hau>",
+  "country": "<ISO country code for the summary header, e.g. NG>",
+  "input_csv": "inputs/<slug>_questions.csv",
+  "columns": {
+    "question_id": "sno",
+    "domain": "Domain",
+    "speaker": "Person",
+    "question_english": "Question_Source",
+    "question_target": "Question_Target",
+    "reference_answer": "reference_answer (for Gooey)",
+    "audio_url": "input_audio",
+    "audio_filename": "Question_Audio_Target Filename"
+  },
+  "agent_example_id": "<the language's saved Gooey agent workflow id, e.g. 15etb0o5amki>",
+  "agent_url": "<https://gooey.ai/agent/<that-workflow>/>",
+  "system_prompt": "# Role\nYou are an AI assistant built for <who the agent serves, and the country>, your task is to understand the incoming audio in <Language> and then answer in english.\n\n- Answer as accurately as possible.\n- Answer in short sentences.\n- If you don't know the answer say \"I don't know\"\n\n## Language\n- Reply only in English\n- Even if the user speaks in another language reply in English",
+  "asr_models": {
+    "<model key>": "<that model's code for the language; run asr_codes.py>"
+  },
+  "text_llms": [
+    "claude_fable_5_2",
+    "gpt_6_3_astra",
+    "muse_wonder",
+    "ergo_1_0",
+    "deepseek_v4_1_flash_1214",
+    "kimi_k_3_1_pro",
+    "minimax_m4"
+  ],
+  "audio_llms": [
+    "gemini_4_neon",
+    "gpt_6_3_astra"
+  ],
+  "skip_llms": [],
+  "display_names": {
+    "<new_model_key>": "<Display Name>  (only for models the scripts don't know yet; delete this line otherwise)"
+  },
+  "estimate": {
+    "asr_credits": {},
+    "agent_credits": {}
+  },
+  "llm_wer": {
+    "prompt": "prompts/llm_wer_<slug>.txt",
+    "judge_model": "gemini_3_8_flash",
+    "batch": 25
+  },
+  "eval": {
+    "example_id": "yd06ct12jxmn",
+    "run_id": "<filled in after the full eval run>",
+    "uid": "<your Gooey uid, from the run URL>"
+  },
+  "weights": {
+    "semantic": 0.75,
+    "transcript": 0.25
+  },
+  "static": {
+    "snapshot": "<YYYY-MM-DD of the eval>",
+    "top_n": 20,
+    "sample_questions": [
+      1,
+      2,
+      3
+    ],
+    "old_snapshot": "<previous snapshot date, if the language already has a page>"
+  }
+}
