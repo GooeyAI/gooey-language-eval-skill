@@ -51,7 +51,7 @@ All scripts read `languages/$EVAL_LANG.json` and write to `runs/$EVAL_LANG/`. Ru
 | 5 | LLM-WER | `llm_wer.py --dry-run --show 40` → `llm_wer.py` | ~35 credits |
 | 6 | Answer quality (Gooey Bulk Eval judge) | `make_eval_sheet.py --rows 1,2,3,4,5 --out eval_pilot.csv` → `gooey_eval.py eval_pilot.csv --out eval_pilot_scores.csv` → same for the full sheet | ~1 credit/row |
 | 7 | Scores, ranking, top N, dashboard JSON | `build_scores.py eval_full_scores.csv` | free |
-| 8 | Exact price and EcoCost | needs prod admin access: see `references/costs.md` | free |
+| 8 | Exact price and EcoCost | from a bulk run's cost dialog, or prod admin access: see `references/costs.md` | free |
 | 9 | Static page `gooey.ai/language/<slug>` | `to_static_page.py ~/gooey-static-pages` then page edits | free |
 
 Read the reference for a step before doing it:
